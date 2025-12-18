@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Support | Frank Muller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#050505] min-h-screen pb-24">
+    <header class="px-6 py-6 border-b border-white/5 flex items-center gap-4">
+        <a href="dashboard.html" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <h1 class="text-lg font-bold text-white">Concierge Services</h1>
+    </header>
+
+    <main class="px-6 py-6 space-y-8 animate-fade-in">
+        
+        <div class="glass-panel p-6 rounded-2xl">
+            <div class="flex items-center gap-3 mb-4">
+                <i class="fa-solid fa-headset text-gold-gradient text-2xl"></i>
+                <h2 class="text-xl font-bold text-white">Elite Support</h2>
+            </div>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                At Frank Muller Income, we understand that true wealth requires unwavering support. Our dedicated concierge team operates on a global scale, ensuring that your inquiries are met with the precision and discretion expected of a Swiss financial institution. Whether you require assistance with portfolio diversification or technical guidance, we are at your service.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Email Card -->
+                <a href="mailto:frankmullerteam1@gmail.com" class="glass-card p-5 rounded-xl flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                        <i class="fa-solid fa-envelope text-blue-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-zinc-500 uppercase tracking-wider">Direct Email</p>
+                        <p class="text-white font-bold text-sm truncate">frankmullerteam1@gmail.com</p>
+                    </div>
+                </a>
+
+                <!-- Live Chat Simulation -->
+                <div onclick="showToast('All agents are currently assisting other premium members. Please email us for priority service.', 'error')" class="glass-card p-5 rounded-xl flex items-center gap-4 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/10 flex items-center justify-center group-hover:bg-emerald-500/20 transition-colors">
+                        <i class="fa-solid fa-comments text-emerald-400 text-lg"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-zinc-500 uppercase tracking-wider">Live Concierge</p>
+                        <p class="text-white font-bold text-sm">Start Chat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="space-y-4">
+            <h3 class="text-white font-bold px-1">Frequently Asked Questions</h3>
+            
+            <!-- FAQ 1 -->
+            <div class="glass-card rounded-xl overflow-hidden faq-item">
+                <button class="w-full p-4 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="text-sm font-medium text-zinc-200">How long do withdrawals take?</span>
+                    <i class="fa-solid fa-chevron-down text-zinc-500 text-xs transition-transform"></i>
+                </button>
+                <div class="faq-content bg-black/20">
+                    <p class="p-4 text-xs text-zinc-400 leading-relaxed">
+                        Withdrawals are processed automatically by our system. While most are instant, please allow up to 24 hours for the blockchain network to confirm your transaction.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="glass-card rounded-xl overflow-hidden faq-item">
+                <button class="w-full p-4 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="text-sm font-medium text-zinc-200">Is my principal investment returned?</span>
+                    <i class="fa-solid fa-chevron-down text-zinc-500 text-xs transition-transform"></i>
+                </button>
+                <div class="faq-content bg-black/20">
+                    <p class="p-4 text-xs text-zinc-400 leading-relaxed">
+                        Yes. At the end of your plan's duration, your initial capital is returned to your dashboard balance alongside your accumulated profit.
+                    </p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="glass-card rounded-xl overflow-hidden faq-item">
+                <button class="w-full p-4 flex justify-between items-center text-left" onclick="toggleFaq(this)">
+                    <span class="text-sm font-medium text-zinc-200">How do I upgrade my plan?</span>
+                    <i class="fa-solid fa-chevron-down text-zinc-500 text-xs transition-transform"></i>
+                </button>
+                <div class="faq-content bg-black/20">
+                    <p class="p-4 text-xs text-zinc-400 leading-relaxed">
+                        You can activate multiple plans simultaneously. To upgrade, simply deposit the required amount for the higher-tier plan and activate it from the Invest page.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/90 backdrop-blur-xl border-t border-white/5 pb-safe z-50">
+        <div class="flex justify-between items-center px-6 h-[70px]">
+            <a href="dashboard.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-house text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Home</span>
+            </a>
+            <a href="deposit.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-wallet text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Add</span>
+            </a>
+            <a href="invest.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center -mt-8 border-4 border-[#050505] shadow-lg shadow-yellow-600/20">
+                    <i class="fa-solid fa-rocket text-black text-xl"></i>
+                </div>
+            </a>
+            <a href="withdraw.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-money-bill-transfer text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Cashout</span>
+            </a>
+            <a href="settings.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-gear text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Settings</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

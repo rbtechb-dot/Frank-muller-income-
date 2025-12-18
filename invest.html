@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Invest | Frank Muller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#050505] min-h-screen pb-24">
+    <header class="px-6 py-6 border-b border-white/5 flex items-center gap-4">
+        <a href="dashboard.html" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <h1 class="text-lg font-bold text-white">Investment Portfolio</h1>
+    </header>
+
+    <main class="px-6 py-6 animate-fade-in">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+
+            <!-- Plan 1 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-bronze text-[10px] font-bold px-2 py-1 rounded uppercase">Starter</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Trial Pack</h3>
+                    <p class="text-emerald-400 font-bold text-lg">2.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $50</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $99</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 5 Days</li>
+                </ul>
+                <button onclick="invest('Trial Pack', 50, 5)" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-bronze text-[10px] font-bold px-2 py-1 rounded uppercase">Starter</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Copper</h3>
+                    <p class="text-emerald-400 font-bold text-lg">2.5% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $100</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $199</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 7 Days</li>
+                </ul>
+                <button onclick="invest('Copper', 100, 7)" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-bronze text-[10px] font-bold px-2 py-1 rounded uppercase">Starter</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Bronze</h3>
+                    <p class="text-emerald-400 font-bold text-lg">3.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $200</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $499</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 7 Days</li>
+                </ul>
+                <button onclick="invest('Bronze', 200, 7)" class="w-full py-3 rounded-xl bg-white/5 hover:bg-white text-white hover:text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 4 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-silver text-[10px] font-bold px-2 py-1 rounded uppercase">Standard</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Silver</h3>
+                    <p class="text-emerald-400 font-bold text-lg">3.5% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $500</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 10 Days</li>
+                </ul>
+                <button onclick="invest('Silver', 500, 10)" class="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 5 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group border-yellow-600/30">
+                <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-gold text-[10px] font-bold px-2 py-1 rounded uppercase">Popular</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gold-gradient">Gold</h3>
+                    <p class="text-emerald-400 font-bold text-lg">4.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Min: $1,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Max: $2,499</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Duration: 10 Days</li>
+                </ul>
+                <button onclick="invest('Gold', 1000, 10)" class="w-full py-3 rounded-xl bg-yellow-600 hover:bg-yellow-500 text-black font-bold transition-all shadow-lg shadow-yellow-900/20">Activate Plan</button>
+            </div>
+
+            <!-- Plan 6 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-silver text-[10px] font-bold px-2 py-1 rounded uppercase">Premium</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Platinum</h3>
+                    <p class="text-emerald-400 font-bold text-lg">4.5% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $2,500</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $4,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 14 Days</li>
+                </ul>
+                <button onclick="invest('Platinum', 2500, 14)" class="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 7 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-silver text-[10px] font-bold px-2 py-1 rounded uppercase">Premium</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Palladium</h3>
+                    <p class="text-emerald-400 font-bold text-lg">5.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $5,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $7,499</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 14 Days</li>
+                </ul>
+                <button onclick="invest('Palladium', 5000, 14)" class="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 8 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-silver text-[10px] font-bold px-2 py-1 rounded uppercase">Premium</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Titanium</h3>
+                    <p class="text-emerald-400 font-bold text-lg">5.5% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Min: $7,500</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Max: $9,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-500 text-xs"></i> Duration: 15 Days</li>
+                </ul>
+                <button onclick="invest('Titanium', 7500, 15)" class="w-full py-3 rounded-xl bg-zinc-700 hover:bg-zinc-600 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 9 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-diamond text-[10px] font-bold px-2 py-1 rounded uppercase">Gemstone</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Sapphire</h3>
+                    <p class="text-emerald-400 font-bold text-lg">6.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Min: $10,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Max: $14,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400 text-xs"></i> Duration: 20 Days</li>
+                </ul>
+                <button onclick="invest('Sapphire', 10000, 20)" class="w-full py-3 rounded-xl bg-blue-900/50 hover:bg-blue-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 10 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-diamond text-[10px] font-bold px-2 py-1 rounded uppercase">Gemstone</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Emerald</h3>
+                    <p class="text-emerald-400 font-bold text-lg">6.5% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Min: $15,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Max: $19,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Duration: 20 Days</li>
+                </ul>
+                <button onclick="invest('Emerald', 15000, 20)" class="w-full py-3 rounded-xl bg-emerald-900/50 hover:bg-emerald-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 11 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-diamond text-[10px] font-bold px-2 py-1 rounded uppercase">Gemstone</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Ruby</h3>
+                    <p class="text-emerald-400 font-bold text-lg">7.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-400 text-xs"></i> Min: $20,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-400 text-xs"></i> Max: $24,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-red-400 text-xs"></i> Duration: 25 Days</li>
+                </ul>
+                <button onclick="invest('Ruby', 20000, 25)" class="w-full py-3 rounded-xl bg-red-900/50 hover:bg-red-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 12 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-diamond text-[10px] font-bold px-2 py-1 rounded uppercase">Gemstone</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Diamond</h3>
+                    <p class="text-emerald-400 font-bold text-lg">8.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Min: $25,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Max: $29,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-cyan-400 text-xs"></i> Duration: 25 Days</li>
+                </ul>
+                <button onclick="invest('Diamond', 25000, 25)" class="w-full py-3 rounded-xl bg-cyan-900/50 hover:bg-cyan-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 13 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-elite text-[10px] font-bold px-2 py-1 rounded uppercase">Swiss</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Zurich Prime</h3>
+                    <p class="text-emerald-400 font-bold text-lg">9.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Min: $30,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Max: $39,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Duration: 30 Days</li>
+                </ul>
+                <button onclick="invest('Zurich Prime', 30000, 30)" class="w-full py-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 14 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-elite text-[10px] font-bold px-2 py-1 rounded uppercase">Swiss</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Geneva Elite</h3>
+                    <p class="text-emerald-400 font-bold text-lg">10.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Min: $40,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Max: $49,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Duration: 30 Days</li>
+                </ul>
+                <button onclick="invest('Geneva Elite', 40000, 30)" class="w-full py-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 15 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-elite text-[10px] font-bold px-2 py-1 rounded uppercase">Swiss</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Lugano Vault</h3>
+                    <p class="text-emerald-400 font-bold text-lg">12.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Min: $50,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Max: $74,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Duration: 35 Days</li>
+                </ul>
+                <button onclick="invest('Lugano Vault', 50000, 35)" class="w-full py-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 16 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-elite text-[10px] font-bold px-2 py-1 rounded uppercase">Swiss</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white">Monaco Yield</h3>
+                    <p class="text-emerald-400 font-bold text-lg">15.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Min: $75,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Max: $99,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400 text-xs"></i> Duration: 40 Days</li>
+                </ul>
+                <button onclick="invest('Monaco Yield', 75000, 40)" class="w-full py-3 rounded-xl bg-purple-900/50 hover:bg-purple-800 text-white font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 17 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group border-yellow-600/50">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-gold text-[10px] font-bold px-2 py-1 rounded uppercase">Private Equity</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gold-gradient">Sovereign</h3>
+                    <p class="text-emerald-400 font-bold text-lg">18.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Min: $100,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Max: $149,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Duration: 45 Days</li>
+                </ul>
+                <button onclick="invest('Sovereign', 100000, 45)" class="w-full py-3 rounded-xl btn-gold text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 18 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group border-yellow-600/50">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-gold text-[10px] font-bold px-2 py-1 rounded uppercase">Private Equity</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gold-gradient">Vanguard</h3>
+                    <p class="text-emerald-400 font-bold text-lg">20.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Min: $150,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Max: $249,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Duration: 50 Days</li>
+                </ul>
+                <button onclick="invest('Vanguard', 150000, 50)" class="w-full py-3 rounded-xl btn-gold text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 19 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group border-yellow-600/50">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-gold text-[10px] font-bold px-2 py-1 rounded uppercase">Private Equity</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gold-gradient">Zenith</h3>
+                    <p class="text-emerald-400 font-bold text-lg">25.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Min: $250,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Max: $499,999</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Duration: 60 Days</li>
+                </ul>
+                <button onclick="invest('Zenith', 250000, 60)" class="w-full py-3 rounded-xl btn-gold text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+            <!-- Plan 20 -->
+            <div class="glass-card p-6 rounded-3xl relative overflow-hidden group border-yellow-600/50">
+                 <div class="absolute top-0 right-0 p-4">
+                    <span class="badge-gold text-[10px] font-bold px-2 py-1 rounded uppercase">Private Equity</span>
+                </div>
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold text-gold-gradient">Legacy</h3>
+                    <p class="text-emerald-400 font-bold text-lg">30.0% Daily</p>
+                </div>
+                <ul class="text-zinc-400 text-sm space-y-2 mb-6">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Min: $500,000</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Max: Unlimited</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500 text-xs"></i> Duration: 90 Days</li>
+                </ul>
+                <button onclick="invest('Legacy', 500000, 90)" class="w-full py-3 rounded-xl btn-gold text-black font-bold transition-all">Activate Plan</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/90 backdrop-blur-xl border-t border-white/5 pb-safe z-50">
+        <div class="flex justify-between items-center px-6 h-[70px]">
+            <a href="dashboard.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-house text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Home</span>
+            </a>
+            <a href="deposit.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-wallet text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Add</span>
+            </a>
+            <a href="invest.html" class="nav-item active flex flex-col items-center gap-1 w-12">
+                <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center -mt-8 border-4 border-[#050505] shadow-lg shadow-yellow-600/20">
+                    <i class="fa-solid fa-rocket text-black text-xl"></i>
+                </div>
+            </a>
+            <a href="withdraw.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-money-bill-transfer text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Cashout</span>
+            </a>
+            <a href="settings.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-gear text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Settings</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Register | Frank Muller Income</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#020202] min-h-screen flex items-center justify-center p-6">
+    
+    <div class="w-full max-w-md animate-fade-in">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-white">Join the Elite</h1>
+            <p class="text-zinc-400 text-sm">Begin your journey to financial sovereignty.</p>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-8">
+            <form onsubmit="handleRegister(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">Full Name</label>
+                    <input type="text" id="reg-name" required class="fm-input" placeholder="John Doe">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">Email Address</label>
+                    <input type="email" id="reg-email" required class="fm-input" placeholder="investor@frankmuller.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-2">Create Password</label>
+                    <input type="password" id="reg-password" required class="fm-input" placeholder="••••••••">
+                </div>
+                
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" required id="terms-check" class="mt-1 rounded bg-zinc-800 border-zinc-700 text-yellow-500 focus:ring-0">
+                    <label for="terms-check" class="text-xs text-zinc-400 leading-tight">
+                        I agree to the <a href="terms.html" class="text-yellow-500 hover:underline">Terms of Service</a> and <a href="privacy.html" class="text-yellow-500 hover:underline">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="w-full bg-white text-black font-bold py-4 rounded-xl shadow-lg hover:bg-zinc-200 transition-all transform active:scale-95">
+                    Create Portfolio
+                </button>
+            </form>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-zinc-500 text-sm">Already have a portfolio? <a href="login.html" class="text-white font-semibold hover:underline">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

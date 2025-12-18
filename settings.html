@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Settings | Frank Muller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#050505] min-h-screen pb-24">
+    <header class="px-6 py-6 border-b border-white/5 flex items-center gap-4">
+        <a href="dashboard.html" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <h1 class="text-lg font-bold text-white">Profile Settings</h1>
+    </header>
+
+    <main class="px-6 py-6 space-y-6 animate-fade-in">
+        
+        <div class="glass-panel p-6 rounded-2xl">
+            <h3 class="text-white font-bold mb-4">Account Security</h3>
+            <form onsubmit="showToast('Password Updated Successfully', 'success'); return false;" class="space-y-4">
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">New Password</label>
+                    <input type="password" class="fm-input" placeholder="New secure password">
+                </div>
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">Confirm Password</label>
+                    <input type="password" class="fm-input" placeholder="Confirm new password">
+                </div>
+                <button class="w-full btn-gold py-3 rounded-xl">Update Password</button>
+            </form>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl">
+            <h3 class="text-white font-bold mb-4">Support & Legal</h3>
+            <div class="space-y-3">
+                <a href="support.html" class="block w-full text-left py-3 px-4 rounded-xl bg-white/5 text-zinc-300 text-sm hover:bg-white/10 flex justify-between">
+                    <span>Contact Support</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+                <a href="privacy.html" class="block w-full text-left py-3 px-4 rounded-xl bg-white/5 text-zinc-300 text-sm hover:bg-white/10 flex justify-between">
+                    <span>Privacy Policy</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+                <a href="terms.html" class="block w-full text-left py-3 px-4 rounded-xl bg-white/5 text-zinc-300 text-sm hover:bg-white/10 flex justify-between">
+                    <span>Terms & Conditions</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center pt-4">
+            <button onclick="logout()" class="text-red-500 text-sm font-semibold hover:text-red-400">Sign Out</button>
+            <p class="text-[10px] text-zinc-700 mt-2">Version 2.0.1 (Elite Build)</p>
+        </div>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/90 backdrop-blur-xl border-t border-white/5 pb-safe z-50">
+        <div class="flex justify-between items-center px-6 h-[70px]">
+            <a href="dashboard.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-house text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Home</span>
+            </a>
+            <a href="deposit.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-wallet text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Add</span>
+            </a>
+            <a href="invest.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center -mt-8 border-4 border-[#050505] shadow-lg shadow-yellow-600/20">
+                    <i class="fa-solid fa-rocket text-black text-xl"></i>
+                </div>
+            </a>
+            <a href="withdraw.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-money-bill-transfer text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Cashout</span>
+            </a>
+            <a href="settings.html" class="nav-item active flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-gear text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Settings</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

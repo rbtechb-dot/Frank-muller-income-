@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deposit | Frank Muller</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#050505] min-h-screen pb-24">
+    <header class="px-6 py-6 border-b border-white/5 flex items-center gap-4">
+        <a href="dashboard.html" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
+        </a>
+        <h1 class="text-lg font-bold text-white">Fund Wallet (USD)</h1>
+    </header>
+
+    <main class="px-6 py-6 space-y-8 animate-fade-in">
+        
+        <div class="text-center">
+            <p class="text-zinc-400 text-sm mb-2">Current Balance</p>
+            <h2 class="text-3xl font-bold text-white"><span id="balance-display">$0.00</span></h2>
+        </div>
+
+        <!-- Bitcoin -->
+        <div class="glass-card p-5 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors" onclick="copyToClipboard('bc1q9xfxf7jltpuj866mkq3vn38hzt3z4qjtdkwrmw')">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-orange-500/20 rounded-full flex items-center justify-center">
+                    <i class="fa-brands fa-bitcoin text-orange-500 text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">Bitcoin (BTC)</h3>
+                    <p class="text-xs text-zinc-500">Network: Bitcoin Mainnet</p>
+                </div>
+            </div>
+            <div class="bg-black/30 p-3 rounded-lg border border-white/5 flex items-center justify-between mb-2">
+                <code class="text-xs text-zinc-300 truncate w-48 font-mono" id="btc-addr">bc1q9xfxf7jltpuj866mkq3vn38hzt3z4qjtdkwrmw</code>
+                <button class="text-orange-500 text-xs font-bold uppercase hover:text-white">Copy</button>
+            </div>
+            <p class="text-[10px] text-zinc-600 text-center">Tap to copy address</p>
+        </div>
+
+        <!-- USDT -->
+        <div class="glass-card p-5 rounded-2xl cursor-pointer hover:bg-white/5 transition-colors" onclick="copyToClipboard('TVj7W8F5A6D56A6D56A6D56A6D56A6D56')">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-emerald-500/20 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-t text-emerald-500 text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white">BNB (binance)</h3>
+                    <p class="text-xs text-zinc-500">Network: BNB</p>
+                </div>
+            </div>
+            <div class="bg-black/30 p-3 rounded-lg border border-white/5 flex items-center justify-between mb-2">
+                <code class="text-xs text-zinc-300 truncate w-48 font-mono" id="usdt-addr">TVj7W8F5A6D56A6D56A6D56A6D56A6D56</code>
+                <button class="text-emerald-500 text-xs font-bold uppercase hover:text-white">Copy</button>
+            </div>
+             <p class="text-[10px] text-zinc-600 text-center">Tap to copy address</p>
+        </div>
+
+        <!-- Upload Proof -->
+        <div class="glass-panel p-6 rounded-2xl">
+            <h3 class="text-white font-bold mb-4">Confirm Payment</h3>
+            <form onsubmit="submitDeposit(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">Amount Sent ($)</label>
+                    <input type="number" id="dep-amount" required class="fm-input focus:border-yellow-600" placeholder="e.g., 500">
+                </div>
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-2">Upload Receipt</label>
+                    <input type="file" required class="w-full text-xs text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-yellow-600 file:text-black hover:file:bg-yellow-500">
+                </div>
+                <button type="submit" class="w-full bg-white text-black font-bold py-3 rounded-xl hover:bg-zinc-200 transition-colors">Submit for Approval</button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 w-full bg-[#0a0a0a]/90 backdrop-blur-xl border-t border-white/5 pb-safe z-50">
+        <div class="flex justify-between items-center px-6 h-[70px]">
+            <a href="dashboard.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-house text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Home</span>
+            </a>
+            <a href="deposit.html" class="nav-item active flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-wallet text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Add</span>
+            </a>
+            <a href="invest.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <div class="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center -mt-8 border-4 border-[#050505] shadow-lg shadow-yellow-600/20">
+                    <i class="fa-solid fa-rocket text-black text-xl"></i>
+                </div>
+            </a>
+            <a href="withdraw.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-money-bill-transfer text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Cashout</span>
+            </a>
+            <a href="settings.html" class="nav-item text-zinc-500 flex flex-col items-center gap-1 w-12">
+                <i class="fa-solid fa-gear text-lg mb-0.5 transition-colors"></i>
+                <span class="text-[10px] font-medium transition-colors">Settings</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
